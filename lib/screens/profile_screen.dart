@@ -44,9 +44,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF4FB),
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         title: 'Mi Perfil',
         subtitle: 'HEYDY CODE ACADEMY',
+        showBackButton: true,
+        onBackPressed: () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const HomeScreen(),
+            ),
+          );
+        },
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

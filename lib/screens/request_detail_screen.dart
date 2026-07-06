@@ -34,30 +34,13 @@ class RequestDetailScreen extends StatelessWidget {
       appBar: const CustomAppBar(
         title: 'Detalle Solicitud',
         subtitle: 'HEYDY CODE ACADEMY',
+        showBackButton: true,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            GestureDetector(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              child: Row(
-                children: [
-                  const Icon(Icons.arrow_back, size: 16, color: Colors.grey),
-                  const SizedBox(width: 4),
-                  Text(
-                    'Volver a Solicitudes',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[600],
-                    ),
-                  ),
-                ],
-              ),
-            ),
             const SizedBox(height: 16),
             Card(
               margin: EdgeInsets.zero,

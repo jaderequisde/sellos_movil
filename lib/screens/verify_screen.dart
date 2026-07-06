@@ -145,9 +145,18 @@ class _VerifyScreenState extends State<VerifyScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFFEFF4FB),
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         title: 'Verificar Sello',
         subtitle: 'HEYDY CODE ACADEMY',
+        showBackButton: true,
+        onBackPressed: () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const HomeScreen(),
+            ),
+          );
+        },
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

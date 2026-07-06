@@ -51,9 +51,18 @@ class _RequestsScreenState extends State<RequestsScreen> {
 
     return Scaffold(
       backgroundColor: const Color(0xFFEFF4FB),
-      appBar: const CustomAppBar(
+      appBar: CustomAppBar(
         title: 'Mis Solicitudes',
         subtitle: 'HEYDY CODE ACADEMY',
+        showBackButton: true,
+        onBackPressed: () {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const HomeScreen(),
+            ),
+          );
+        },
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),

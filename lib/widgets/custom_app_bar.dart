@@ -3,11 +3,15 @@ import 'package:flutter/material.dart';
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final String subtitle;
+  final bool showBackButton;
+  final VoidCallback? onBackPressed;
 
   const CustomAppBar({
     super.key,
     required this.title,
     required this.subtitle,
+    this.showBackButton = false,
+    this.onBackPressed,
   });
 
   @override
@@ -27,35 +31,53 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 50),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
+            child: Row(
               children: [
-                AutoSizeText(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 17,
-                    letterSpacing: -0.2,
+                if (showBackButton)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: IconButton(
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      onPressed: onBackPressed != null
+                          ? onBackPressed!
+                          : () {
+                              Navigator.pop(context);
+                            },
+                    ),
                   ),
-                  maxLines: 1,
-                  minFontSize: 12,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(height: 2),
-                AutoSizeText(
-                  subtitle,
-                  style: const TextStyle(
-                    color: Color.fromRGBO(180, 205, 240, 0.45),
-                    fontSize: 10,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: 2,
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AutoSizeText(
+                        title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 17,
+                          letterSpacing: -0.2,
+                        ),
+                        maxLines: 1,
+                        minFontSize: 12,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      AutoSizeText(
+                        subtitle,
+                        style: const TextStyle(
+                          color: Color.fromRGBO(180, 205, 240, 0.45),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 2,
+                        ),
+                        maxLines: 1,
+                        minFontSize: 7,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
                   ),
-                  maxLines: 1,
-                  minFontSize: 7,
-                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),

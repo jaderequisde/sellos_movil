@@ -1,5 +1,67 @@
 import '../models/request.dart';
 
+class TopClient {
+  final String name;
+  final int requests;
+
+  TopClient({
+    required this.name,
+    required this.requests,
+  });
+}
+
+class MonthlyTrend {
+  final String month;
+  final int requests;
+
+  MonthlyTrend({
+    required this.month,
+    required this.requests,
+  });
+}
+
+class DashboardStats {
+  final int pending;
+  final int approved;
+  final int rejected;
+  final int cancelled;
+  final List<TopClient> topClients;
+  final List<MonthlyTrend> monthlyTrend;
+
+  DashboardStats({
+    required this.pending,
+    required this.approved,
+    required this.rejected,
+    required this.cancelled,
+    required this.topClients,
+    required this.monthlyTrend,
+  });
+}
+
+final dashboardStats = DashboardStats(
+  pending: 15,
+  approved: 42,
+  rejected: 8,
+  cancelled: 5,
+  topClients: [
+    TopClient(name: 'Tech Solutions S.A.S', requests: 25),
+    TopClient(name: 'Innovar Colombia Ltda', requests: 18),
+    TopClient(name: 'Distribuidora El Sol', requests: 12),
+    TopClient(name: 'Servicios Integrales JM', requests: 8),
+    TopClient(name: 'Comercial Andina', requests: 7),
+    TopClient(name: 'Tecnología Digital', requests: 6),
+    TopClient(name: 'Importadora Nacional', requests: 5),
+  ],
+  monthlyTrend: [
+    MonthlyTrend(month: 'Ene', requests: 8),
+    MonthlyTrend(month: 'Feb', requests: 12),
+    MonthlyTrend(month: 'Mar', requests: 10),
+    MonthlyTrend(month: 'Abr', requests: 15),
+    MonthlyTrend(month: 'May', requests: 18),
+    MonthlyTrend(month: 'Jun', requests: 7),
+  ],
+);
+
 final mockRequests = [
   Request(
     id: '1',
